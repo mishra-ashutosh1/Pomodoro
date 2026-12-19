@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnalyticsView } from './components/AnalyticsView';
+import { Footer } from './components/Footer';
 import { ActiveTab, Header } from './components/Header';
 import { ImportExportView } from './components/ImportExportView';
 import { OnboardingModal } from './components/OnboardingModal';
@@ -83,7 +84,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -94,7 +95,7 @@ export function App() {
         sessionCount={store.sessions.length}
       />
 
-      <main>
+      <main className="flex-1">
         {activeTab === 'timer' && (
           <TimerView
             settings={store.settings}
@@ -122,6 +123,8 @@ export function App() {
           />
         )}
       </main>
+
+      <Footer />
 
       <SettingsModal
         isOpen={settingsOpen}
